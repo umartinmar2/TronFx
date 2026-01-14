@@ -16,11 +16,7 @@ public class Grid {
     }
 
     public void inicializar() {
-        // poner paredes alrededor y vacio dentro
         resetearMatriz();
-        // inicializar jugadores
-        //no debe coincidir en su posicion aleatoria
-        //deben dirigirse hacia el centro
         inicializarJugadores();
         orientarJugadores();
     }
@@ -87,15 +83,36 @@ public class Grid {
     public void pintarMatriz(){
         for (int i = 0; i < matriz.length ; i++) {
             for (int j = 0; j <matriz[0].length ; j++) {
-                System.out.printf("%c",matriz[i][j]);
+                System.out.printf("%c ",matriz[i][j]);
             }
             System.out.println();
         }
+        System.out.println(moto1);
+        System.out.println(moto2);
+    }
+
+    public void avanzarMotos(){
+        moto1.avanzar();
+        moto2.avanzar();
+        motoChoca(moto1);
+        motoChoca(moto2);
+    }
+
+    private void motoChoca(Moto moto) {
+        if (matriz[moto.getFila()][moto.getColumna()]==PARED){
+            moto.setVivo(false);
+            matriz[moto.getFila()][moto.getColumna()]=MUERTO;
+        }
+        if (moto1.getFila() == moto2.getFila() && moto1.getColumna() == moto2.getColumna()){
+            moto.setVivo(false);
+            matriz[moto.getFila()][moto.getColumna()]=MUERTEMUTUA;
+        }
+
     }
 
     public static void main(String[] args) {
         Grid grid = new Grid();
-        grid.resetearMatriz();
+        grid.pintarMatriz();
     }
 
 }
